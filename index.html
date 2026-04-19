@@ -9,20 +9,35 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Shippori+Mincho:wght@400;500;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <div class="app">
-    <!-- 画面1: タイトル（招待状風） -->
+    <!-- 画面1: タイトル（結婚式招待状風） -->
     <section id="screen-title" class="screen screen-title is-active" aria-label="タイトル">
+      <div class="invitation-page-bg" aria-hidden="true"></div>
       <div class="invitation-shell">
-        <div class="invitation-card" role="article">
-          <div class="invitation-card__frame" aria-hidden="true"></div>
+        <div class="invitation-card invitation-card--wedding" role="article">
+          <div class="invitation-card__lace" aria-hidden="true"></div>
+          <div class="invitation-card__frame invitation-card__frame--double" aria-hidden="true"></div>
           <div class="invitation-card__inner">
+            <figure class="invitation-hero">
+              <img
+                src="images/images_00.jpg"
+                width="720"
+                height="480"
+                alt=""
+                loading="eager"
+                decoding="async"
+                class="invitation-hero__img"
+              />
+              <figcaption class="invitation-hero__cap">Our memories</figcaption>
+            </figure>
             <p class="invitation-kicker">The Second Year</p>
+            <p class="invitation-script" aria-hidden="true">with love</p>
             <p class="invitation-ornament invitation-ornament--top" aria-hidden="true">✧</p>
             <h1 class="invitation-heading">
               <span class="invitation-heading__en">2nd Anniversary Quest</span>
@@ -41,9 +56,10 @@
     </section>
 
     <!-- 画面2: クイズ（1〜7は記入・8問目のみ5択。正解パネルはカード外） -->
-    <section id="screen-quiz" class="screen" aria-label="クイズ">
+    <section id="screen-quiz" class="screen screen-quiz" aria-label="クイズ">
+      <div class="screen-quiz__bg" aria-hidden="true"></div>
       <p class="progress" id="quiz-progress"></p>
-      <div class="card">
+      <div class="card card--invitation">
         <p class="question" id="quiz-question"></p>
         <div id="quiz-active-wrap">
           <form id="quiz-answer-form" class="quiz-answer-area" novalidate>
@@ -77,12 +93,19 @@
         </p>
         <button type="button" class="btn btn-primary" id="btn-next" disabled>次の問題へ</button>
       </div>
-      <p class="hint" id="quiz-hint">思い出のキーワードが入っていればOK。ゆれや空白は気にしないよ。</p>
+      <p class="hint" id="quiz-hint">
+        思い出のキーワードが入っていればOK。<br />
+        表記のゆれや空白は気にしません。
+      </p>
     </section>
 
     <!-- 画面3: アンロック -->
-    <section id="screen-unlock" class="screen" aria-label="アンロック">
+    <section id="screen-unlock" class="screen screen-unlock" aria-label="アンロック">
+      <div class="unlock-bg-photo" aria-hidden="true"></div>
       <div class="unlock-wrap">
+        <div class="unlock-photo-ring">
+          <img src="images/images_icon.jpg" alt="" class="unlock-photo-ring__img" width="200" height="200" loading="lazy" decoding="async" />
+        </div>
         <div class="key-box">
           <span class="key-icon" aria-hidden="true">🔓</span>
         </div>
@@ -91,15 +114,30 @@
     </section>
 
     <!-- 画面4: ラブレター -->
-    <section id="screen-letter" class="screen" aria-label="ラブレター">
+    <section id="screen-letter" class="screen screen-letter" aria-label="ラブレター">
+      <div class="letter-page-bg" aria-hidden="true"></div>
       <div class="audio-row">
         <button type="button" class="btn btn-audio" id="btn-bgm" aria-pressed="false">♪ BGMを再生</button>
       </div>
-      <div class="letter-card">
-        <div class="letter-meta">
-          <span id="letter-date"></span>
+      <div class="letter-envelope">
+        <figure class="letter-polaroid">
+          <img
+            src="images/images_09.jpg"
+            width="320"
+            height="200"
+            alt=""
+            class="letter-polaroid__img"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="letter-card letter-card--wedding">
+          <div class="letter-seal" aria-hidden="true"><span class="letter-seal__inner">❦</span></div>
+          <div class="letter-meta">
+            <span id="letter-date"></span>
+          </div>
+          <div class="letter-body" id="letter-body"></div>
         </div>
-        <div class="letter-body" id="letter-body"></div>
       </div>
     </section>
   </div>
@@ -107,6 +145,6 @@
   <audio id="bgm-audio" loop preload="none"></audio>
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

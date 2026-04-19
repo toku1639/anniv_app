@@ -160,7 +160,7 @@ var ENCOURAGE_MESSAGES = [
 ];
 
 var HINT_TEXT_QUIZ =
-  "思い出のキーワードが入っていればOK。ゆれや空白は気にしないよ。";
+  "思い出のキーワードが入っていればOK。\n表記のゆれや空白は気にしないよ。";
 var HINT_FINAL_CHOICE = "一番好きなところを選んで、「答える」を押してね。";
 
 var state = {
