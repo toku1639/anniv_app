@@ -8,10 +8,17 @@ var CONFIG = {
   /** ラブレターに表示する日付 */
   letterDate: "2026年5月3日",
   /**
-   * BGM の URL（mp3 など）。空のままだと再生ボタンで案内のみ。
-   * 例: "https://example.com/bgm.mp3" または同フォルダの "bgm.mp3"
+   * BGM ファイルのパス（index.html からの相対パス）
+   * 例: BGM フォルダ内の mp3 → "BGM/BGM.mp3" または "BGM/bgm.mp3"
    */
-  bgmUrl: "",
+  bgmUrl: "BGM/BGM.mp3",
+  /** 音量 0〜1（未設定なら 0.55） */
+  bgmVolume: 0.55,
+  /**
+   * ラブレター画面を開いたときに自動で BGM 再生を試みる。
+   * ブラウザ仕様で拒否される場合は、従来どおりボタンで再生。
+   */
+  bgmAutoplay: true,
   /** ラブレター本文 */
   letterMessage:
     "あやちゃんへ\n\n" +
@@ -405,9 +412,37 @@ function showLetterScreen() {
   document.getElementById("letter-body").textContent = body;
 
   var audio = document.getElementById("bgm-audio");
-  if (CONFIG.bgmUrl) {
-    audio.src = CONFIG.bgmUrl;
+  applyBgmSource(audio);
+  if (CONFIG.bgmUrl && CONFIG.bgmAutoplay !== false && audio) {
+    var p = audio.play();
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        bgmPlaying = true;
+        syncBgmButton(true);
+      }).catch(function () {
+        bgmPlaying = false;
+        syncBgmButton(false);
+      });
+    }
   }
+}
+
+/** BGM の src・音量を設定（ラブレター以外でも先読みするため共通化） */
+function applyBgmSource(audio) {
+  if (!audio || !CONFIG.bgmUrl) return;
+  audio.src = CONFIG.bgmUrl;
+  if (typeof CONFIG.bgmVolume === "number" && !isNaN(CONFIG.bgmVolume)) {
+    audio.volume = Math.min(1, Math.max(0, CONFIG.bgmVolume));
+  } else {
+    audio.volume = 0.55;
+  }
+}
+
+function syncBgmButton(playing) {
+  var btn = document.getElementById("btn-bgm");
+  if (!btn) return;
+  btn.textContent = playing ? "♪ BGMを停止" : "♪ BGMを再生";
+  btn.setAttribute("aria-pressed", playing ? "true" : "false");
 }
 
 function handleSubmit() {
@@ -455,24 +490,38 @@ elBtnNext.addEventListener("click", handleNextAfterCorrect);
 wireFinalChoices();
 
 var bgmPlaying = false;
+(function initBgmOnLoad() {
+  var audio = document.getElementById("bgm-audio");
+  applyBgmSource(audio);
+  if (audio && CONFIG.bgmUrl) {
+    audio.load();
+  }
+})();
+
 document.getElementById("btn-bgm").addEventListener("click", function () {
   var btn = document.getElementById("btn-bgm");
   var audio = document.getElementById("bgm-audio");
   if (!CONFIG.bgmUrl) {
-    alert("CONFIG.bgmUrl に音楽ファイルのURLを設定すると再生できます。");
+    alert("CONFIG.bgmUrl に音楽ファイルのパスを設定すると再生できます。");
     return;
   }
+  applyBgmSource(audio);
   if (bgmPlaying) {
     audio.pause();
     bgmPlaying = false;
-    btn.textContent = "♪ BGMを再生";
-    btn.setAttribute("aria-pressed", "false");
+    syncBgmButton(false);
   } else {
-    audio.play().catch(function () {
-      alert("再生できませんでした。ブラウザの設定やURLを確認してください。");
+    audio.play().then(function () {
+      bgmPlaying = true;
+      syncBgmButton(true);
+    }).catch(function () {
+      bgmPlaying = false;
+      syncBgmButton(false);
+      alert(
+        "再生できませんでした。\n\n設定中のパス: " +
+          CONFIG.bgmUrl +
+          "\n\nBGM フォルダ内の実際のファイル名（拡張子まで）に合わせて、app.js の CONFIG.bgmUrl を直してください。\n（例: BGM/bgm.m4a）\n\nローカルで file:// 直開きの場合は、簡易サーバー（Live Server 等）で開くと再生できることがあります。"
+      );
     });
-    bgmPlaying = true;
-    btn.textContent = "♪ BGMを停止";
-    btn.setAttribute("aria-pressed", "true");
   }
 });
