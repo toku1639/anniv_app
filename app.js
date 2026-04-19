@@ -9,9 +9,9 @@ var CONFIG = {
   letterDate: "2026年5月3日",
   /**
    * BGM ファイルのパス（index.html からの相対パス）
-   * 例: BGM フォルダ内の mp3 → "BGM/BGM.mp3" または "BGM/bgm.mp3"
+   * リポジトリでは bgm/BGM.mp3（フォルダ名の大文字小文字に注意）
    */
-  bgmUrl: "BGM/BGM.mp3",
+  bgmUrl: "bgm/BGM.mp3",
   /** 音量 0〜1（未設定なら 0.55） */
   bgmVolume: 0.55,
   /**
