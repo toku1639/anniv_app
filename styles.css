@@ -391,8 +391,10 @@ h1 {
   position: absolute;
   inset: -20px;
   background: url("images/images_background.jpg") center / cover no-repeat;
-  opacity: 0.09;
-  filter: saturate(0.9);
+  /* 薄すぎると写真が見えない。読みやすさとのバランスで調整 */
+  opacity: 0.24;
+  /* 彩度を下げすぎない（0.9 だとややくすむ） */
+  filter: saturate(1.02);
   pointer-events: none;
 }
 
@@ -768,13 +770,38 @@ input[type="text"]:focus {
   transform: rotate(1.2deg);
 }
 
-.letter-polaroid__img {
+/* 下：メイン写真 / 上：小さめを斜めに重ねる */
+.letter-polaroid--stack .letter-polaroid__stack-inner {
+  position: relative;
+  width: 100%;
+}
+
+.letter-polaroid__img--base {
   display: block;
   width: 100%;
   height: auto;
   max-height: 160px;
   object-fit: cover;
   border-radius: 1px;
+  vertical-align: top;
+}
+
+.letter-polaroid__img--overlay {
+  position: absolute;
+  top: -4%;
+  right: -6%;
+  width: 40%;
+  max-width: 104px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 3px solid #fffef9;
+  box-shadow:
+    0 4px 3px rgba(40, 32, 28, 0.06),
+    0 12px 24px rgba(45, 36, 32, 0.22);
+  transform: rotate(10deg);
+  z-index: 2;
 }
 
 /* 便箋 */
